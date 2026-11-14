@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">UI Craft</title>
+  <desc id="desc">Two overlapping interface windows with a check mark.</desc>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#14213D"/>
+  <rect x="18" y="20" width="44" height="36" rx="6" fill="none" stroke="#8C9EBD" stroke-width="3"/>
+  <path d="M18 31h44" fill="none" stroke="#8C9EBD" stroke-width="3"/>
+  <rect x="33" y="36" width="45" height="40" rx="6" fill="#14213D" stroke="#ECF2FD" stroke-width="3"/>
+  <path d="M33 47h45" fill="none" stroke="#ECF2FD" stroke-width="3"/>
+  <path d="m47 60 6 6 12-12" fill="none" stroke="#63E5BC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

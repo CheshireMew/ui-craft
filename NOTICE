@@ -1,0 +1,9 @@
+# UI Craft licensing notice
+
+This Source Code Form is subject to the terms of the Mozilla Public License,
+v. 2.0. If a copy of the MPL was not distributed with this file, You can
+obtain one at https://mozilla.org/MPL/2.0/.
+
+Interface design, review and implementation methods, the context reader,
+component specification and related tests were migrated from Project Steward,
+Copyright (c) 2026 柴郡Cheshire, under the same Mozilla Public License 2.0.

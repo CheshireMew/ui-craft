@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Craft"
+  short_description: "界面美观与 UI/UX：先展示参考再构建、逐项修整瑕疵，也可直接全面检查已有界面与流程"
+  default_prompt: "使用 $ui-craft 全面检查这个已有项目的界面和完整使用流程，列出实际问题、证据、修法与未验证部分。"
