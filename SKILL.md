@@ -39,14 +39,16 @@ description: "为数字产品优先寻找并展示可模仿的真实项目或网
 
 已有明确瑕疵、精确修改或已接受界面上的小改，直接处理目标对象，不重开参考选择。构建后的检查与局部打磨读取 `references/interface-polish-checks.md`，对真实画面和操作逐项核对多余说明、重复标签、无职责空白、间距、对齐、裁切、组件一致性与操作结果；全面检查也使用这份材料检查细节。
 
+用户要求“一屏可见”“完整显示”“适配其他设备”，或指出图表截断、工具栏溢出时，沿用已接受的布局和样式，读取 `references/layout-responsive.md` 中“已有界面的截断与适配修复”，先确认需要完整显示的具体对象，再修尺寸、裁切、滚动和重绘。整页压缩、分栏、合并区域或重排需要明确的改版授权；“检查所有界面”只扩大检查覆盖范围。
+
 找到一项问题，查清其实际来源并修正，再核对受影响区域。重复问题或跨区域症状按证据读取 `references/interface-problem-patterns.md`，修共同来源；已有专业方法只在相应问题出现时使用，不把全部资料设为每次任务的前置阅读。
 
 ### 按当前工作使用专业材料
 
 - 产品目标、对象模型、任务流程、状态或保护关系：`references/product-experience-governance.md`、`references/ux-design.md`。
-- 布局、首屏密度、最小窗口、缩放与响应式：`references/layout-responsive.md`。
-- 设计系统统一、token、共享组件，以及名称、Logo、favicon 等品牌设置到前后台和平台外壳的同步：`references/design-system-alignment.md`。
-- 控件、用户语言、多语言、排版、主题、状态、表单、自动保存与生效反馈和无障碍：`references/interface-guidelines.md`。
+- 布局、首屏密度、可变条目的固定编辑窗口、最小窗口、缩放与响应式：`references/layout-responsive.md`。
+- 设计系统统一、token、共享组件、独立配色区域的主题边界，以及名称、Logo、favicon 等品牌设置到前后台和平台外壳的同步：`references/design-system-alignment.md`。
+- 控件、多视图作用域与联动、重复配置表单、用户语言、多语言、排版、主题、状态、自动保存与生效反馈和无障碍：`references/interface-guidelines.md`。
 - 直接操作、输入能力、层级变换、滚动、导航、媒体和动效：`references/interaction-motion.md`、`references/interaction-navigation-and-media-lifecycle.md`。
 - 存在图片／文件导入、正文编辑器、笔记或媒体库任务时，包括全面检查中的相关任务，读取 `references/file-drop-upload.md`，核对实际表面与编辑模式的拖拽、上传、正文插入及上传中保存或离开。
 - 跨页面与完整任务体验审查：`references/task-experience-audit.md`。

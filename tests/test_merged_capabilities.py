@@ -125,7 +125,7 @@ class MergedCapabilityTests(unittest.TestCase):
 
     def test_controls_settings_and_secret_feedback_have_observable_contracts(self) -> None:
         guidelines = (SKILL_ROOT / 'references' / 'interface-guidelines.md').read_text(encoding='utf-8')
-        for fragment in ('外部布局矩形、内部内容矩形和真实命中矩形', '目标语言长文案、系统文字缩放和显示缩放', '不能用负偏移、未经验证的固定坐标', '每个应有选项都形成可见、可读、可命中且不被裁切的行', '本地、可逆、彼此独立的开关、模式和单项选择', '失去焦点、关闭面板或退出应用前强制提交', '关闭并重新打开由同一消费者读取', '持久原值、编辑缓冲和显示投影', '掩码只用于呈现，不能回写成凭据'):
+        for fragment in ('外部布局矩形、内部内容矩形和真实命中矩形', '目标语言长文案、系统文字缩放和显示缩放', '不能用负偏移、未经验证的固定坐标', '每个应有选项都形成可见、可读、可命中且不被裁切的行', '可逆、彼此独立且允许即时应用的开关、模式和单项设置在改变后直接保存', '失去焦点、切换栏目、关闭面板或退出应用前提交尚未落盘的最终有效值', '验收从正式输入经过持久化、当前控件回显及本轮相关的实际应用位置，再离开并重新打开', '持久原值、编辑缓冲和显示投影', '掩码只用于呈现，不能回写成凭据'):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, guidelines)
 
