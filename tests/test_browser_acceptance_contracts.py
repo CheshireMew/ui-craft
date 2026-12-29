@@ -36,8 +36,18 @@ class BrowserAcceptanceContractTests(unittest.TestCase):
              "implementation-review.md"),
             ("implementation-review.md", "浏览器场景先验证实际前提",
              "interaction-motion.md"),
+            ("layout-responsive.md", "并排列表的可见数量",
+             "interface-polish-checks.md"),
+            ("page-loading-and-navigation-audit.md", "嵌入内容的占位与完整显示",
+             "interface-polish-checks.md"),
             ("layout-responsive.md", "固定控件先确认实际定位参照",
              "interaction-motion.md"),
+            ("interface-guidelines.md", "链接目标与地址补全",
+             "implementation-review.md"),
+            ("implementation-review.md", "链接跳转与目标核对",
+             "interface-polish-checks.md"),
+            ("implementation-review.md", "文章署名行的换行与对齐",
+             "interface-polish-checks.md"),
         )
         references = SKILL_ROOT / "references"
         for owner, title, consumer in contracts:
@@ -54,6 +64,34 @@ class BrowserAcceptanceContractTests(unittest.TestCase):
                 self.assertIn(f"references/{consumer}", read("SKILL.md"))
                 self.assertIn(title, consumer_text)
                 self.assertNotIn(heading, read("SKILL.md"))
+
+    def test_local_feedback_and_polish_reach_the_same_layout_checks(self):
+        main = read("SKILL.md")
+        local = section(main, "### 局部修复与逐项修整")
+        audit = section(main, "### 直接全面检查已有项目")
+        polish = read("references/interface-polish-checks.md")
+        cases = (
+            ("一侧留白", "内容区内外密度", "layout-responsive.md", "并排列表的可见数量"),
+            ("切页先空一截", "加载与刷新", "page-loading-and-navigation-audit.md",
+             "嵌入内容的占位与完整显示"),
+            ("链接打不开", "链接去向", "implementation-review.md", "链接跳转与目标核对"),
+            ("本应在一行", "辅助信息", "implementation-review.md", "文章署名行的换行与对齐"),
+        )
+        for signal, row, owner, title in cases:
+            with self.subTest(signal=signal):
+                routes = [line for line in local.splitlines() if signal in line]
+                self.assertEqual(len(routes), 1)
+                self.assertIn(f"references/{owner}", routes[0])
+                self.assertIn(title, routes[0])
+                rows = [line for line in polish.splitlines() if line.startswith(f"| {row} |")]
+                self.assertEqual(len(rows), 1)
+                self.assertIn(f"[{title}]({owner}#{title})", rows[0])
+        loading = "page-loading-and-navigation-audit.md"
+        self.assertIn(f"references/{loading}", audit)
+        embed = section(read(f"references/{loading}"), "### 嵌入内容的占位与完整显示")
+        timeline = "时序结果建立逐里程碑证据"
+        self.assertIn(f"(implementation-review.md#{timeline})", embed)
+        section(read("references/implementation-review.md"), f"### {timeline}")
 
     def test_input_contract_preserves_positive_capability_and_lifecycle(self):
         contract = section(read("references/interaction-motion.md"),
